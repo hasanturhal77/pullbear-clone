@@ -65,23 +65,32 @@ async function runSeed() {
     const entry = collected[i % collected.length];
     const { item, localSlug } = entry;
     const id = i + 1;
+    const round = Math.floor(i / collected.length); // 0: ilk tur, 1: 2. tur, 2: 3. tur
     const brand = brands[i % brands.length];
-    const tryPrice = Math.max(390, Math.round((item.price || 35) * 35));
-    const isCampaign = id % 3 === 0;
+    const color = colorsPool[i % colorsPool.length];
+    const colorVariant = colorsPool[(i + 2) % colorsPool.length];
+
+    // Her turda ürünün farklı açı fotoğrafını öne al
     const imgs = (item.images && item.images.length > 0 ? item.images : [item.thumbnail]).filter(Boolean);
+    const rotatedImgs = round === 0 ? imgs : [...imgs.slice(round % imgs.length), ...imgs.slice(0, round % imgs.length)];
+
+    // Tekrar eden turlarda ürün adına renk/seri ekleyerek benzersiz yap
+    const variantSuffix = round === 0 ? '' : ` - ${color} ${round === 1 ? 'Edition' : 'Series'}`;
+    const tryPrice = Math.max(390, Math.round((item.price || 35) * 35) + round * 120);
+    const isCampaign = id % 3 === 0;
 
     products.push({
       id,
-      name: item.title,
+      name: `${item.title}${variantSuffix}`,
       slug: `urun-${id}`,
       price: tryPrice,
       originalPrice: isCampaign ? Math.round(tryPrice * 1.3) : undefined,
       description: item.description || `${brand.name} koleksiyonundan günlük kullanıma uygun parça.`,
       categorySlug: localSlug,
-      brandSlug: item.brand ? item.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-') : brand.slug,
-      images: imgs,
-      sizes: localSlug === 'ayakkabi' ? ['38', '39', '40', '41', '42', '43'] : sizesPool,
-      colors: [colorsPool[i % colorsPool.length], colorsPool[(i + 2) % colorsPool.length]],
+      brandSlug: brand.slug, // Kendi 8 markamızla birebir eşleşir
+      images: rotatedImgs,
+      sizes: localSlug.includes('ayakkabi') ? ['38', '39', '40', '41', '42', '43'] : sizesPool,
+      colors: [color, colorVariant],
       inStock: (item.stock ?? 10) > 0,
       rating: Number((item.rating || 4.2).toFixed(1)),
       reviewCount: (item.reviews && item.reviews.length) || (5 + (id % 30)),
