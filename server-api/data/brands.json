@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "STWD",
+    "slug": "stwd",
+    "description": "Sokak modası ve oversize koleksiyonu."
+  },
+  {
+    "id": 2,
+    "name": "PB Basics",
+    "slug": "pb-basics",
+    "description": "Günlük temel parçalar."
+  },
+  {
+    "id": 3,
+    "name": "Pacific Girls",
+    "slug": "pacific-girls",
+    "description": "Genç ve dinamik kadın koleksiyonu."
+  },
+  {
+    "id": 4,
+    "name": "Join Life",
+    "slug": "join-life",
+    "description": "Sürdürülebilir pamuklu ürünler."
+  },
+  {
+    "id": 5,
+    "name": "Urban Denim",
+    "slug": "urban-denim",
+    "description": "Baggy, wide leg ve straight jeanler."
+  },
+  {
+    "id": 6,
+    "name": "PB Sport",
+    "slug": "pb-sport",
+    "description": "Rahat ve sportif kesimler."
+  },
+  {
+    "id": 7,
+    "name": "Night Out",
+    "slug": "night-out",
+    "description": "Akşam ve parti koleksiyonu."
+  },
+  {
+    "id": 8,
+    "name": "PB Footwear",
+    "slug": "pb-footwear",
+    "description": "Sneaker, bot ve günlük ayakkabılar."
+  }
+]

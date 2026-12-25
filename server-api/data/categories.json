@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Kadın Elbise",
+    "slug": "kadin-elbise",
+    "image": "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp"
+  },
+  {
+    "id": 2,
+    "name": "Kadın T-shirt & Üst",
+    "slug": "kadin-ust",
+    "image": "https://cdn.dummyjson.com/product-images/tops/blue-frock/1.webp"
+  },
+  {
+    "id": 3,
+    "name": "Erkek Giyim",
+    "slug": "erkek-giyim",
+    "image": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp"
+  },
+  {
+    "id": 4,
+    "name": "Kadın Ayakkabı",
+    "slug": "kadin-ayakkabi",
+    "image": "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/1.webp"
+  },
+  {
+    "id": 5,
+    "name": "Erkek Ayakkabı",
+    "slug": "erkek-ayakkabi",
+    "image": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp"
+  },
+  {
+    "id": 6,
+    "name": "Kadın Çanta",
+    "slug": "kadin-canta",
+    "image": "https://cdn.dummyjson.com/product-images/womens-bags/blue-women's-handbag/1.webp"
+  },
+  {
+    "id": 7,
+    "name": "Güneş Gözlüğü",
+    "slug": "gozluk",
+    "image": "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/1.webp"
+  },
+  {
+    "id": 8,
+    "name": "Erkek Saat",
+    "slug": "erkek-saat",
+    "image": "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/1.webp"
+  },
+  {
+    "id": 9,
+    "name": "Kadın Saat",
+    "slug": "kadin-saat",
+    "image": "https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/1.webp"
+  },
+  {
+    "id": 10,
+    "name": "Takı & Aksesuar",
+    "slug": "taki",
+    "image": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/1.webp"
+  }
+]

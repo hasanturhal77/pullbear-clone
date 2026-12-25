@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Kış Sezonu İndirimi",
+    "slug": "kis-indirimi",
+    "discountRate": 40,
+    "description": "Seçili ürünlerde %40’a varan indirim.",
+    "image": "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp",
+    "validUntil": "2027-01-31"
+  },
+  {
+    "id": 2,
+    "title": "Erkek Koleksiyon Fırsatı",
+    "slug": "erkek-firsat",
+    "discountRate": 25,
+    "description": "Tüm gömlek ve üst giyimlerde %25 fırsat.",
+    "image": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp",
+    "validUntil": "2027-01-15"
+  },
+  {
+    "id": 3,
+    "title": "Ayakkabı & Sneaker Günleri",
+    "slug": "ayakkabi-gunleri",
+    "discountRate": 20,
+    "description": "İkinci ürüne net %20 indirim.",
+    "image": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp",
+    "validUntil": "2027-01-20"
+  },
+  {
+    "id": 4,
+    "title": "Çanta & Aksesuar Özel",
+    "slug": "aksesuar-ozel",
+    "discountRate": 30,
+    "description": "Seçili çanta ve aksesuarlarda %30 indirim.",
+    "image": "https://cdn.dummyjson.com/product-images/womens-bags/blue-women's-handbag/1.webp",
+    "validUntil": "2027-01-05"
+  }
+]
