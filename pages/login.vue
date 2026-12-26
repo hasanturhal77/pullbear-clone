@@ -32,6 +32,16 @@ const handleLogin = () => {
         placeholder="Şifreniz"
         class="w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-black"
       />
+
+      <div class="flex justify-end">
+        <NuxtLink
+          to="/forgot-password"
+          class="text-xs text-neutral-600 underline hover:text-black transition"
+        >
+          Şifremi unuttum
+        </NuxtLink>
+      </div>
+
       <button type="submit" class="w-full py-3 bg-black text-white text-xs font-bold uppercase tracking-widest hover:bg-neutral-800 transition">
         Giriş Yap
       </button>
