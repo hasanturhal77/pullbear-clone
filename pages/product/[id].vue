@@ -2,11 +2,17 @@
 import type { ApiResponse, Product } from '../../types'
 import { useCartStore } from '../../stores/cart'
 import { useUiStore } from '../../stores/ui'
+import { useFavoritesStore } from '../../stores/favorites'
 
 const route = useRoute()
 const config = useRuntimeConfig()
 const cartStore = useCartStore()
 const uiStore = useUiStore()
+const favoritesStore = useFavoritesStore()
+
+onMounted(() => {
+  favoritesStore.loadFavorites()
+})
 
 const { data: res, pending, error } = await useFetch<ApiResponse<Product>>(
   `${config.public.apiBase}/products/${route.params.id}`
@@ -27,11 +33,31 @@ useSeoMeta({
   title: () => product.value ? `${product.value.name} | PULL&BEAR` : 'Ürün Detay'
 })
 
+const isFav = computed(() => {
+  return product.value ? favoritesStore.isFavorite(product.value.id) : false
+})
+
 const handleAddToCart = () => {
   if (!product.value) return
   cartStore.addToCart(product.value, selectedSize.value, selectedColor.value, 1)
   uiStore.addToast(`${product.value.name} sepete eklendi`, 'success')
   uiStore.toggleMiniCart(true)
+}
+
+const handleToggleFavorite = () => {
+  if (!product.value) return
+  const wasFav = isFav.value
+  favoritesStore.toggleFavorite({
+    id: product.value.id,
+    name: product.value.name,
+    price: product.value.price,
+    image: product.value.images[0] || '',
+    category: product.value.categorySlug
+  })
+  uiStore.addToast(
+    wasFav ? `${product.value.name} favorilerden çıkarıldı` : `${product.value.name} favorilere eklendi`,
+    'success'
+  )
 }
 </script>
 
@@ -103,13 +129,36 @@ const handleAddToCart = () => {
           </div>
         </div>
 
-        <button
-          type="button"
-          class="w-full py-4 bg-black text-white text-xs font-bold uppercase tracking-widest hover:bg-neutral-800 transition"
-          @click="handleAddToCart"
-        >
-          Sepete Ekle
-        </button>
+        <!-- Sepete Ekle & Favori -->
+        <div class="flex gap-3">
+          <button
+            type="button"
+            class="flex-1 py-4 bg-black text-white text-xs font-bold uppercase tracking-widest hover:bg-neutral-800 transition"
+            @click="handleAddToCart"
+          >
+            Sepete Ekle
+          </button>
+          <button
+            type="button"
+            class="px-5 py-4 border border-neutral-300 hover:border-black flex items-center justify-center transition"
+            :title="isFav ? 'Favorilerden Çıkar' : 'Favorilere Ekle'"
+            @click="handleToggleFavorite"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-5 h-5 transition-colors"
+              :class="isFav ? 'fill-red-600 stroke-red-600' : 'fill-none stroke-black'"
+              viewBox="0 0 24 24"
+              stroke-width="1.8"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </div>

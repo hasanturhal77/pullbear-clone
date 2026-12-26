@@ -1,20 +1,40 @@
 import { defineStore } from 'pinia'
-import type { Product } from '../types'
+
+export interface FavoriteItem {
+  id: number | string
+  name: string
+  price: number
+  image: string
+  category?: string
+}
 
 export const useFavoritesStore = defineStore('favorites', {
   state: () => ({
-    items: [] as Product[]
+    items: [] as FavoriteItem[]
   }),
   getters: {
-    isFavorite: (state) => (id: number) => state.items.some(p => p.id === id)
+    isFavorite: (state) => (id: number | string) => {
+      return state.items.some(item => String(item.id) === String(id))
+    }
   },
   actions: {
-    toggleFavorite(product: Product) {
-      const idx = this.items.findIndex(p => p.id === product.id)
-      if (idx > -1) {
-        this.items.splice(idx, 1)
+    toggleFavorite(product: FavoriteItem) {
+      const index = this.items.findIndex(item => String(item.id) === String(product.id))
+      if (index > -1) {
+        this.items.splice(index, 1)
       } else {
         this.items.push(product)
+      }
+      if (import.meta.client) {
+        localStorage.setItem('pb_favorites', JSON.stringify(this.items))
+      }
+    },
+    loadFavorites() {
+      if (import.meta.client) {
+        const saved = localStorage.getItem('pb_favorites')
+        if (saved) {
+          this.items = JSON.parse(saved)
+        }
       }
     }
   }
