@@ -1,7 +1,7 @@
 # Proje Kuralları (Pull&Bear E-Ticaret Klonu)
 
 ## Teknoloji Yığını
-- Framework: Nuxt 3 (Vue 3, `<script setup lang="ts">` zorunlu, Options API YASAK)
+- Framework: Nuxt 4 (Vue 3, <script setup lang="ts"> zorunlu, Options API YASAK)
 - Dil: TypeScript (`strict: true`, açık `any` kullanımı YASAK)
 - State Yönetimi: Pinia (`stores/` altında)
 - Stil: Tailwind CSS (Mobile-first responsive: mobil, tablet, masaüstü)
@@ -27,3 +27,4 @@ Bileşenler `components/` altında katmanlara ayrılır ve bağımlılık yönü
 - Options API (`data()`, `methods:`, `mounted()`) kullanma.
 - Gizli anahtarları (Firebase config vb.) koda gömme, `.env` ve `runtimeConfig` kullan.
 - Tek seferde dev commit atma; her anlamlı özellik için ayrı commit at.
+- node_modules, .nuxt ve .output klasörlerini repoya veya teslim paketine dahil etme.
