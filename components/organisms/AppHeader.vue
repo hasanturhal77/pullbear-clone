@@ -29,7 +29,7 @@ const closeMenu = () => {
 const menuData = {
   KADIN: {
     featured: [
-      { label: 'Yeni Ürünler', to: '/category/kadin-elbise' },
+      { label: 'Yeni Ürünler', to: '/category/kadin-yeni' },
       { label: 'Party', to: '/campaigns' },
       { label: 'Öne Çıkan Üstler', to: '/category/kadin-ust' }
     ],
@@ -49,13 +49,13 @@ const menuData = {
   },
   ERKEK: {
     featured: [
-      { label: 'Yeni Ürünler', to: '/category/erkek-giyim' },
+      { label: 'Yeni Ürünler', to: '/category/erkek-yeni' },
       { label: 'Party', to: '/campaigns' },
       { label: 'Sizin için seçildi', to: '/category/erkek-giyim' }
     ],
     collection: [
       { label: 'Promotions', to: '/category/indirim', blue: true },
-      { label: 'Gömlekler', to: '/category/erkek-giyim' },
+      { label: 'Gömlekler', to: '/category/erkek-gomlek' },
       { label: 'Kampanyalar', to: '/campaigns' }
     ],
     extra: [
@@ -161,7 +161,7 @@ const currentMenu = computed(() => menuData[activeTab.value])
       class="fixed inset-x-0 top-16 bottom-0 z-50 bg-white text-black overflow-y-auto border-t border-neutral-100"
     >
       <div class="w-full px-6 md:px-12 py-10 grid grid-cols-1 md:grid-cols-12 gap-10">
-        <!-- 1. Sütun: KADIN / ERKEK / STWD -->
+        <!-- 1. Sütun: KADIN / ERKEK / STWD + Mağazalar -->
         <div class="md:col-span-2 space-y-3 text-sm tracking-wide">
           <button
             v-for="tab in (['KADIN', 'ERKEK', 'STWD'] as const)"
@@ -173,6 +173,16 @@ const currentMenu = computed(() => menuData[activeTab.value])
           >
             {{ tab }}
           </button>
+
+          <div class="pt-4 mt-4 border-t border-neutral-200">
+            <NuxtLink
+              to="/stores"
+              class="block text-xs font-semibold uppercase tracking-wider text-neutral-600 hover:text-black hover:underline transition"
+              @click="closeMenu"
+            >
+              Mağazalar
+            </NuxtLink>
+          </div>
         </div>
 
         <!-- 2. Sütun: ÖNE ÇIKANLAR -->
