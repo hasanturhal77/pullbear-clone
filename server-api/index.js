@@ -29,7 +29,35 @@ app.get('/api/products', (req, res) => {
     let products = readData('products.json');
     const { category, brand, sort, search, page = 1, limit = 12 } = req.query;
 
-    if (category) products = products.filter(p => p.categorySlug === category);
+if (category) {
+  if (category === 'yeni-urunler' || category === 'yeni') {
+    products = products.filter(p => p.isNew);
+  } else if (category === 'kadin-yeni') {
+    products = products.filter(p => p.isNew && ['kadin-elbise', 'kadin-ust', 'kadin-ayakkabi', 'kadin-canta', 'kadin-saat', 'taki'].includes(p.categorySlug));
+  } else if (category === 'erkek-yeni') {
+    products = products.filter(p => p.isNew && ['erkek-giyim', 'erkek-ayakkabi', 'erkek-saat', 'gozluk'].includes(p.categorySlug));
+  } else if (category === 'indirim' || category === 'kampanyalar') {
+    products = products.filter(p => p.isCampaign);
+  } else if (category === 'kadin-giyim') {
+    products = products.filter(p => ['kadin-elbise', 'kadin-ust'].includes(p.categorySlug));
+  } else if (category === 'ayakkabi') {
+    products = products.filter(p => ['kadin-ayakkabi', 'erkek-ayakkabi'].includes(p.categorySlug));
+  } else if (category === 'aksesuar') {
+    products = products.filter(p => ['kadin-canta', 'gozluk', 'erkek-saat', 'kadin-saat', 'taki'].includes(p.categorySlug));
+  } else if (category === 'erkek-gomlek') {
+    products = products.filter((p) => {
+      const name = p.name.toLowerCase();
+      return (
+        p.categorySlug === 'erkek-giyim' &&
+        (name.includes('gömlek') || name.includes('shirt')) &&
+        !name.includes('t-shirt') &&
+        !name.includes('tshirt')
+      );
+    });
+  } else {
+    products = products.filter(p => p.categorySlug === category);
+  }
+}
     if (brand) products = products.filter(p => p.brandSlug === brand);
     if (search) {
       const q = String(search).toLowerCase();
